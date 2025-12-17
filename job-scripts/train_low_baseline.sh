@@ -1,0 +1,45 @@
+#!/bin/bash
+################################## Slurm 옵션 ##################################
+#SBATCH --job-name=low_base
+#SBATCH --partition=suma_rtx4090
+#SBATCH --qos=base_qos
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=128G
+#SBATCH --time=24:00:00
+#SBATCH --output=/scratch2/thesol1/CAS2105/logs/train-logs/%j.out
+#SBATCH --error=/scratch2/thesol1/CAS2105/logs/train-logs/%j.err
+################################################################################
+
+set -e  # Exit immediately if a command exits with a non-zero status.
+
+echo "========================================================"
+echo "Starting Training Job: Openness Low Baseline"
+echo "========================================================"
+
+cd /scratch2/thesol1/CAS2105
+source .venv/bin/activate
+
+# Data Preparation
+python -m src.data.make_data \
+    --math_dataset_path ./dataset/math \
+    --personality_dataset_path ./dataset/personality \
+    --personality_trait_type openness \
+    --personality_trait_level low
+
+# Training
+python -m src.train.train \
+    --do_math_train True \
+    --do_personality_train False \
+    --personality_trait_type openness \
+    --personality_trait_level low \
+    --make_reflection_type_prompt False \
+    --output_path ./models/llama/openness_low_base \
+    --num_epochs 1 \
+    --run_name openness_low_base
+
+# Evaluation
+python -m src.train.train_utils \
+    --ckpt_path ./models/llama/openness_low_base \
+    --output_path ./eval_results/llama/openness_low_base \
+    --num_samples 400
