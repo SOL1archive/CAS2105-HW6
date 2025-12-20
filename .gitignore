@@ -229,5 +229,6 @@ figures/
 *.pem
 
 eval-results/
+eval_results/
 models/
 dataset/

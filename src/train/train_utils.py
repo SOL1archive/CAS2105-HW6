@@ -115,3 +115,41 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+def get_personality_description(trait_type: str, trait_level: str) -> str:
+    """
+    Returns a short description of the personality trait based on the Big Five model.
+    """
+    if not trait_type or not trait_level:
+        return ""
+        
+    trait_type = trait_type.lower()
+    trait_level = trait_level.lower()
+    
+    descriptions = {
+        'openness': {
+            'high': "imaginative, curious, and open to new ideas",
+            'low': "consistent, cautious, and preferring familiar methods"
+        },
+        'conscientiousness': {
+            'high': "organized, efficient, and disciplined",
+            'low': "spontaneous, flexible, and sometimes disorganized"
+        },
+        'extraversion': {
+            'high': "outgoing, energetic, and sociable",
+            'low': "solitary, reserved, and quiet"
+        },
+        'agreeableness': {
+            'high': "friendly, compassionate, and cooperative",
+            'low': "analytical, detached, and competitive"
+        },
+        'neuroticism': {
+            'high': "sensitive, anxious, and prone to worry",
+            'low': "secure, confident, and emotionally stable"
+        }
+    }
+    
+    if trait_type in descriptions and trait_level in descriptions[trait_type]:
+        return descriptions[trait_type][trait_level]
+        
+    return f"{trait_level} in {trait_type}"

@@ -24,22 +24,24 @@ source .venv/bin/activate
 python -m src.data.make_data \
     --math_dataset_path ./dataset/math \
     --personality_dataset_path ./dataset/personality \
-    --personality_trait_type openness \
-    --personality_trait_level high
+    --math_dataset_path ./dataset/math_high \
+    --personality_dataset_path ./dataset/personality_high \
+    --personality_trait_type openness=high neuroticism=high extraversion=high agreeableness=high conscientiousness=high
 
 # Training
 python -m src.train.train \
+    --math_original_dataset_path ./dataset/math_high \
+    --personality_original_dataset_path ./dataset/personality_high \
     --do_math_train True \
-    --do_personality_train False \
-    --personality_trait_type openness \
-    --personality_trait_level high \
+    --do_personality_train True \
+    --personality_trait_type openness=high neuroticism=high extraversion=high agreeableness=high conscientiousness=high \
     --make_reflection_type_prompt False \
-    --output_path ./models/llama/openness_high_base \
+    --output_path ./models/llama/complex_high_baseline \
     --num_epochs 1 \
-    --run_name openness_high_base
+    --run_name complex_high_baseline
 
 # Evaluation
 python -m src.train.train_utils \
-    --ckpt_path ./models/llama/openness_high_base \
-    --output_path ./eval_results/llama/openness_high_base \
+    --ckpt_path ./models/llama/complex_high_baseline \
+    --output_path ./eval_results/llama/complex_high_baseline \
     --num_samples 400

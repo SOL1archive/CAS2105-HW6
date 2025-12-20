@@ -1,5 +1,5 @@
 #!/bin/bash
-################################## Slurm 옵션 ##################################
+################################## Slurm parameters ##################################
 #SBATCH --job-name=eval_low_refl
 #SBATCH --partition=base_suma_rtx3090
 #SBATCH --qos=base_qos
@@ -14,7 +14,7 @@
 set -e
 
 echo "========================================================"
-echo "Starting Evaluation Job: Openness Low + Reflection"
+echo "Starting Evaluation Job: Complex Reflection"
 echo "========================================================"
 
 cd /scratch2/thesol1/CAS2105
@@ -23,6 +23,6 @@ mkdir -p logs/eval-logs
 
 # Evaluation
 python -m src.train.train_utils \
-    --ckpt_path ./models/llama/openness_low_reflection \
-    --output_path ./eval_results/llama/openness_low_reflection \
+    --ckpt_path ./models/llama/complex_low_refl_pipeline_reflection \
+    --output_path ./eval_results/llama/complex_low_refl_pipeline_reflection \
     --num_samples 400

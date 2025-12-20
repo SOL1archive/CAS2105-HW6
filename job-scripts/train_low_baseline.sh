@@ -24,22 +24,24 @@ source .venv/bin/activate
 python -m src.data.make_data \
     --math_dataset_path ./dataset/math \
     --personality_dataset_path ./dataset/personality \
-    --personality_trait_type openness \
-    --personality_trait_level low
+    --math_dataset_path ./dataset/math_low \
+    --personality_dataset_path ./dataset/personality_low \
+    --personality_trait_type openness=low neuroticism=low extraversion=low agreeableness=low conscientiousness=low
 
 # Training
 python -m src.train.train \
+    --math_original_dataset_path ./dataset/math_low \
+    --personality_original_dataset_path ./dataset/personality_low \
     --do_math_train True \
-    --do_personality_train False \
-    --personality_trait_type openness \
-    --personality_trait_level low \
+    --do_personality_train True \
+    --personality_trait_type openness=low neuroticism=low extraversion=low agreeableness=low conscientiousness=low \
     --make_reflection_type_prompt False \
-    --output_path ./models/llama/openness_low_base \
+    --output_path ./models/llama/complex_low_baseline \
     --num_epochs 1 \
-    --run_name openness_low_base
+    --run_name complex_low_baseline
 
 # Evaluation
 python -m src.train.train_utils \
-    --ckpt_path ./models/llama/openness_low_base \
-    --output_path ./eval_results/llama/openness_low_base \
+    --ckpt_path ./models/llama/complex_low_baseline \
+    --output_path ./eval_results/llama/complex_low_baseline \
     --num_samples 400
