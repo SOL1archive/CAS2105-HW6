@@ -16,6 +16,12 @@ from ..train.train_config import TrainConfig
 from .train_utils import get_personality_description
 
 
+def load_tokenizer(model_path: str):
+    try:
+        return AutoTokenizer.from_pretrained(model_path, fix_mistral_regex=True)
+    except TypeError:
+        return AutoTokenizer.from_pretrained(model_path)
+
 
 def train_stage(config: TrainConfig, stage: str, model, tokenizer):
     """
@@ -55,11 +61,12 @@ def train_stage(config: TrainConfig, stage: str, model, tokenizer):
              train_dataset = ds
                  
         if config.personality_train_dataset_size and train_dataset:
-             train_dataset = train_dataset.shuffle(seed=config.dataset_rand_seed)
+             train_dataset = train_dataset.shuffle(seed=config.dataset_rand_seed, keep_in_memory=True)
              if len(train_dataset) > config.personality_train_dataset_size:
                  train_dataset = train_dataset.select(range(config.personality_train_dataset_size))
 
     elif stage == 'math':
+        success = False
         # Try loading from disk first (for local pre-processed datasets)
         if os.path.isdir(config.math_original_dataset_path):
              try:
@@ -67,8 +74,8 @@ def train_stage(config: TrainConfig, stage: str, model, tokenizer):
                  print(f"Loading math from disk: {config.math_original_dataset_path}")
                  ds = load_from_disk(config.math_original_dataset_path)
                  success = True
-             except:
-                 pass
+             except Exception:
+                 success = False
         
         if not success:
             try:
@@ -77,7 +84,7 @@ def train_stage(config: TrainConfig, stage: str, model, tokenizer):
                 try:
                     ds = load_dataset(config.math_original_dataset_path, split='cot')
                     success = True
-                except:
+                except Exception:
                     # Fallback to loading whatever is there (e.g. local dataset or main split)
                     ds = load_dataset(config.math_original_dataset_path)
                     success = True
@@ -96,7 +103,7 @@ def train_stage(config: TrainConfig, stage: str, model, tokenizer):
             train_dataset = ds
 
         if config.math_train_dataset_size and train_dataset:
-             train_dataset = train_dataset.shuffle(seed=config.dataset_rand_seed)
+             train_dataset = train_dataset.shuffle(seed=config.dataset_rand_seed, keep_in_memory=True)
              if len(train_dataset) > config.math_train_dataset_size:
                  train_dataset = train_dataset.select(range(config.math_train_dataset_size))
 
@@ -240,7 +247,7 @@ def train_stage(config: TrainConfig, stage: str, model, tokenizer):
 
 
 def main(config: TrainConfig):
-    tokenizer = AutoTokenizer.from_pretrained(config.model_ckpt)
+    tokenizer = load_tokenizer(config.model_ckpt)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     
@@ -267,7 +274,7 @@ def main(config: TrainConfig):
             ckpt_path = f"{config.output_path}_personality"
             print(f"Reloading model from {ckpt_path} for Math training...")
             
-            tokenizer = AutoTokenizer.from_pretrained(ckpt_path)
+            tokenizer = load_tokenizer(ckpt_path)
             model = AutoModelForCausalLM.from_pretrained(
                 ckpt_path,
                 device_map="auto",
@@ -290,4 +297,3 @@ if __name__ == '__main__':
     parser.add_arguments(TrainConfig, dest="config")
     config = parser.parse_args().config
     main(config)
-

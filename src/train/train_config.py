@@ -9,12 +9,12 @@ class TrainConfig:
     math_dataset_path: str = '/scratch2/thesol1/CAS2105/dataset/math'
     personality_dataset_path: str = '/scratch2/thesol1/CAS2105/dataset/personality'
 
-    math_train_dataset_size: int = 100_000
-    personality_train_dataset_size: int = 100_000
-    math_val_dataset_size: int = 10_000
-    personality_val_dataset_size: int = 10_000
-    math_test_dataset_size: int = 10_000
-    personality_test_dataset_size: int = 10_000
+    math_train_dataset_size: int = 1000
+    personality_train_dataset_size: int = 10_000
+    math_val_dataset_size: int = 1000
+    personality_val_dataset_size: int = 1000
+    math_test_dataset_size: int = 500
+    personality_test_dataset_size: int = 500
     dataset_rand_seed: int = 42
 
     model_ckpt: str = 'meta-llama/Llama-3.2-1B-Instruct'

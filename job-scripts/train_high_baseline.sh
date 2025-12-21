@@ -42,6 +42,6 @@ python -m src.train.train \
 
 # Evaluation
 python -m src.train.train_utils \
-    --ckpt_path ./models/llama/complex_high_baseline \
+    --ckpt_path ./models/llama/complex_high_baseline_math \
     --output_path ./eval_results/llama/complex_high_baseline \
     --num_samples 400

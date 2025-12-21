@@ -57,7 +57,7 @@ python -m src.data.generate_reflection_data \
 # Path where generation script saves data. 
 # Based on default math_dataset_path='/scratch2/thesol1/CAS2105/dataset/math'
 # It saves to '/scratch2/thesol1/CAS2105/dataset/math_with_reflection'
-GENERATED_DATA_PATH="/scratch2/thesol1/CAS2105/dataset/math_with_reflection_low"
+GENERATED_DATA_PATH="/scratch2/thesol1/CAS2105/dataset/math_with_reflection"
 
 # 3. Math Reflection Training
 echo ">>> Step 3: Math Reflection Training"

@@ -21,8 +21,11 @@ cd /scratch2/thesol1/CAS2105
 source .venv/bin/activate
 mkdir -p logs/eval-logs
 
+RUN_TAG="${SLURM_JOB_ID:-manual_$(date +%Y%m%d_%H%M%S)}"
+
 # Evaluation
 python -m src.train.train_utils \
-    --ckpt_path ./models/llama/complex_low_baseline \
-    --output_path ./eval_results/llama/complex_low_baseline \
+    --ckpt_path ./models/llama/complex_low_baseline_math \
+    --output_path ./eval_results/llama/complex_low_baseline/${RUN_TAG} \
+    --metrics_save_path ./eval_results/llama/complex_low_baseline/${RUN_TAG}/metrics.json \
     --num_samples 400
